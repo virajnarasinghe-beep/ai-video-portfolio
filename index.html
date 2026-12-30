@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="AI video creator portfolio — cinematic stories, visual experiments, and generative filmmaking.">
+  <title>AI Video Creator — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #10110f;
+      --paper: #eeece4;
+      --muted: #9c9b91;
+      --line: rgba(238, 236, 228, .17);
+      --acid: #d3f36b;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --mono: "DM Mono", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--acid); outline-offset: 5px; }
+    .wrap { width: min(1200px, calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow { color: var(--acid); font: 11px var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .topbar { position: sticky; z-index: 5; top: 0; background: rgba(16, 17, 15, .88); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+    .brand-mark { width: 25px; height: 25px; display: grid; place-items: center; background: var(--acid); color: var(--ink); border-radius: 50%; font: 13px var(--mono); }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); color: #c1c0b7; font-size: 12px; }
+    .nav-links a:hover { color: var(--acid); }
+    .nav-cta { padding: 10px 15px; border: 1px solid var(--line); border-radius: 2px; color: var(--paper) !important; }
+    .hero { min-height: 690px; padding-block: 90px 102px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 52px; }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero h1 { max-width: 700px; margin: 26px 0 24px; font: 500 clamp(54px, 7.4vw, 102px)/.98 var(--serif); letter-spacing: -.055em; }
+    .hero h1 em { color: var(--acid); font-weight: 500; }
+    .hero-lede { max-width: 450px; color: #b7b6ac; font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .button { display: inline-flex; min-height: 47px; align-items: center; justify-content: center; gap: 14px; padding: 0 19px; background: var(--acid); color: var(--ink); font-size: 12px; font-weight: 700; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); background: #e2ff88; }
+    .button-quiet { color: var(--paper); font-size: 12px; padding: 12px 4px; }
+    .button-quiet span { color: var(--acid); margin-left: 5px; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 55px; color: var(--muted); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .status-dot { width: 7px; height: 7px; background: var(--acid); border-radius: 50%; box-shadow: 0 0 13px rgba(211, 243, 107, .55); }
+    .reel-card { position: relative; min-height: 440px; overflow: hidden; background: radial-gradient(ellipse at 57% 47%, rgba(201, 111, 63, .56), transparent 31%), radial-gradient(ellipse at 46% 65%, rgba(41, 79, 73, .8), transparent 42%), linear-gradient(145deg, #39352c, #161916 61%, #111310); }
+    .reel-card::before { content: ""; position: absolute; inset: 0; opacity: .24; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.27'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; }
+    .reel-card::after { content: ""; position: absolute; width: 66%; aspect-ratio: 1; top: 14%; left: 18%; border: 1px solid rgba(238, 236, 228, .3); border-radius: 50%; box-shadow: 0 0 0 34px rgba(238, 236, 228, .035), 0 0 0 70px rgba(238, 236, 228, .025); }
+    .reel-sun { position: absolute; width: 100px; height: 100px; left: 50%; top: 38%; transform: translate(-50%, -50%); border-radius: 50%; background: linear-gradient(135deg, #f3cb8b, #b45f3f); box-shadow: 0 0 70px rgba(224, 153, 94, .36); }
+    .reel-horizon { position: absolute; z-index: 1; inset: 54% -15% -20%; transform: rotate(-9deg); background: linear-gradient(180deg, #354f43, #18221e 64%, #111310); border-top: 1px solid rgba(225, 200, 150, .4); border-radius: 50% 50% 0 0; }
+    .reel-horizon::after { content: ""; position: absolute; inset: 24% -5% -5%; transform: rotate(12deg); background: linear-gradient(180deg, #212d27, #10120f); border-top: 1px solid rgba(211, 243, 107, .28); border-radius: 50% 50% 0 0; }
+    .reel-topline, .reel-bottomline { position: absolute; z-index: 2; left: 21px; right: 21px; display: flex; justify-content: space-between; color: rgba(238, 236, 228, .73); font: 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .reel-topline { top: 20px; }
+    .reel-bottomline { bottom: 20px; align-items: end; }
+    .reel-bottomline strong { display: block; margin-top: 5px; color: var(--paper); font: 500 17px var(--serif); letter-spacing: 0; text-transform: none; }
+    .play-button { z-index: 3; position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; display: grid; place-items: center; transform: translate(-50%, -50%); border: 1px solid rgba(238, 236, 228, .75); border-radius: 50%; background: rgba(16, 17, 15, .25); color: var(--paper); font-size: 15px; }
+    .reel-placeholder { position: absolute; z-index: 4; left: 50%; top: calc(50% + 50px); width: max-content; max-width: 80%; transform: translateX(-50%); color: rgba(238, 236, 228, .78); text-align: center; font: 9px var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+    .section { padding-block: 100px; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 38px; }
+    .section-title { margin: 13px 0 0; font: 500 clamp(36px, 5vw, 62px)/1.05 var(--serif); letter-spacing: -.04em; }
+    .section-intro { max-width: 300px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 24px; }
+    .project:nth-child(3) { grid-column: 1 / -1; }
+    .project-visual { position: relative; min-height: 315px; overflow: hidden; background: #24231f; }
+    .project:nth-child(3) .project-visual { min-height: 390px; }
+    .visual-one { background: radial-gradient(ellipse at 51% 47%, rgba(225, 154, 87, .83) 0 9%, transparent 9.5%), radial-gradient(ellipse at 50% 49%, rgba(189, 113, 69, .18) 0 24%, transparent 24.5%), linear-gradient(165deg, transparent 47%, rgba(31, 48, 41, .96) 47.5% 61%, #101310 61.5%), linear-gradient(120deg, #29312d, #47392d 52%, #141815); }
+    .visual-one::before { content: ""; position: absolute; width: 1px; height: 120%; left: 50%; top: -10%; background: rgba(238, 236, 228, .17); transform: rotate(28deg); box-shadow: 50px 0 rgba(238, 236, 228, .07), -55px 0 rgba(238, 236, 228, .08); }
+    .visual-two { background: radial-gradient(ellipse at 50% 49%, rgba(210, 225, 219, .73) 0 2%, rgba(134, 185, 171, .48) 3% 6%, transparent 24%), radial-gradient(ellipse at 50% 50%, rgba(68, 127, 117, .55), transparent 46%), linear-gradient(180deg, #142626 0%, #233d39 55%, #111715 100%); }
+    .visual-two::before, .visual-two::after { content: ""; position: absolute; left: 50%; top: 52%; width: 1px; height: 150%; background: rgba(215, 233, 221, .32); transform: rotate(39deg); transform-origin: top; }
+    .visual-two::after { transform: rotate(-39deg); }
+    .visual-three { background: radial-gradient(ellipse at 73% 40%, rgba(245, 194, 131, .85) 0 7%, transparent 7.5%), radial-gradient(ellipse at 72% 41%, rgba(231, 160, 105, .21) 0 23%, transparent 23.5%), linear-gradient(175deg, transparent 44%, #46342d 44.5% 55%, #252921 55.5% 70%, #131511 70.5%), linear-gradient(90deg, #1a2221, #3c3530 58%, #1a1c17); }
+    .project-index { position: absolute; z-index: 1; left: 18px; top: 17px; color: rgba(238, 236, 228, .78); font: 10px var(--mono); }
+    .project-stamp { position: absolute; right: 17px; top: 17px; padding: 7px 9px; border: 1px solid rgba(238, 236, 228, .35); color: rgba(238, 236, 228, .75); font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .project-play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 47px; height: 47px; transform: translate(-50%, -50%); border: 1px solid rgba(238, 236, 228, .68); border-radius: 50%; color: white; font-size: 12px; }
+    .project-info { display: flex; justify-content: space-between; align-items: start; gap: 20px; padding-top: 17px; }
+    .project-info h3 { margin: 0; font: 500 24px var(--serif); }
+    .project-info p { margin: 7px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .project-type { padding-top: 6px; color: var(--acid); white-space: nowrap; font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .process { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; }
+    .process-copy p { max-width: 330px; margin-top: 22px; color: #b7b6ac; font-size: 14px; line-height: 1.85; }
+    .steps { border-top: 1px solid var(--line); }
+    .step { display: grid; grid-template-columns: 48px 1fr; gap: 14px; padding: 21px 0; border-bottom: 1px solid var(--line); }
+    .step-number { color: var(--acid); font: 11px var(--mono); }
+    .step h3 { margin: 0; font-size: 14px; font-weight: 600; }
+    .step p { max-width: 460px; margin: 7px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .about { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .about-copy { max-width: 570px; color: #b7b6ac; font: 500 20px/1.65 var(--serif); }
+    .about-copy em { color: var(--paper); }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
+    .skill { padding: 9px 11px; border: 1px solid var(--line); color: #c5c4ba; font: 10px var(--mono); }
+    .contact { position: relative; overflow: hidden; padding-block: 92px 100px; background: var(--acid); color: var(--ink); }
+    .contact::after { content: "LET'S MAKE SOMETHING"; position: absolute; right: -25px; bottom: -28px; color: rgba(16, 17, 15, .055); white-space: nowrap; font: 700 clamp(42px, 9vw, 120px)/1 var(--sans); letter-spacing: -.07em; }
+    .contact .eyebrow { color: #444c2f; }
+    .contact h2 { max-width: 750px; margin: 16px 0 26px; font: 500 clamp(45px, 7vw, 86px)/1 var(--serif); letter-spacing: -.05em; }
+    .contact .button { position: relative; z-index: 1; background: var(--ink); color: var(--paper); }
+    .footer { padding-block: 22px; color: var(--muted); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    .footer a:hover { color: var(--acid); }
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 40px, 620px); }
+      .hero { min-height: auto; padding-block: 74px 76px; grid-template-columns: 1fr; gap: 40px; }
+      .hero h1 { max-width: 640px; font-size: clamp(58px, 12vw, 90px); }
+      .hero-note { margin-top: 34px; }
+      .reel-card { min-height: 380px; }
+      .section { padding-block: 76px; }
+      .process { grid-template-columns: 1fr; gap: 35px; }
+      .about { grid-template-columns: 1fr; gap: 25px; }
+    }
+    @media (max-width: 540px) {
+      .wrap { width: calc(100% - 36px); }
+      .nav { min-height: 62px; }
+      .nav-links { gap: 14px; font-size: 10px; }
+      .nav-links a:nth-child(2) { display: none; }
+      .nav-cta { padding: 8px 10px; }
+      .brand { font-size: 11px; }
+      .hero { padding-top: 58px; }
+      .hero h1 { font-size: clamp(52px, 14vw, 72px); }
+      .hero-lede { font-size: 13px; }
+      .reel-card { min-height: 310px; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 15px; }
+      .work-grid { grid-template-columns: 1fr; gap: 33px; }
+      .project:nth-child(3) { grid-column: auto; }
+      .project-visual, .project:nth-child(3) .project-visual { min-height: 270px; }
+      .project-info h3 { font-size: 21px; }
+      .project-type { font-size: 8px; }
+      .contact { padding-block: 72px 78px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="AI Video Creator, home"><span class="brand-mark">V</span> AI VIDEO / PORTFOLIO</a>
+      <div class="nav-links">
+        <a href="#work">Selected work</a>
+        <a href="#approach">Approach</a>
+        <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">AI filmmaker · visual storyteller</div>
+        <h1>Making the unreal feel <em>human.</em></h1>
+        <p class="hero-lede">I turn impossible images into stories you can feel. Exploring the meeting point of generative video, cinematic craft, and a little bit of magic.</p>
+        <div class="hero-actions">
+          <a class="button" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+          <a class="button-quiet" href="#contact">Available for creative roles <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-note"><span class="status-dot" aria-hidden="true"></span> Open to full-time opportunities</div>
+      </div>
+      <div class="reel-card" aria-label="Showreel placeholder artwork">
+        <div class="reel-topline"><span>Visual study / 001</span><span>AI × imagination</span></div>
+        <div class="reel-sun" aria-hidden="true"></div><div class="reel-horizon" aria-hidden="true"></div>
+        <span class="play-button" aria-hidden="true">▶</span>
+        <span class="reel-placeholder">Replace this artwork with your showreel</span>
+        <div class="reel-bottomline"><span>Selected frames<strong>Worlds in motion</strong></span><span>00:00 / 01:00</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">01 / A few things I've made</div><h2 class="section-title">Selected work</h2></div>
+          <p class="section-intro">A collection of visual directions, strange little worlds, and stories still finding their shape.</p>
+        </div>
+        <div class="work-grid">
+          <article class="project">
+            <div class="project-visual visual-one" role="img" aria-label="Abstract sunset over a landscape, placeholder artwork"><span class="project-index">FILM — 001</span><span class="project-stamp">Replace with project still</span><span class="project-play" aria-hidden="true">▶</span></div>
+            <div class="project-info"><div><h3>Your project title</h3><p>One sentence about the idea, your role, and what made this film worth making.</p></div><span class="project-type">AI film · 2025</span></div>
+          </article>
+          <article class="project">
+            <div class="project-visual visual-two" role="img" aria-label="Abstract teal light and shapes, placeholder artwork"><span class="project-index">FILM — 002</span><span class="project-stamp">Replace with project still</span><span class="project-play" aria-hidden="true">▶</span></div>
+            <div class="project-info"><div><h3>Your project title</h3><p>Share the brief, the creative approach, and the final result in a few words.</p></div><span class="project-type">Brand film · 2025</span></div>
+          </article>
+          <article class="project">
+            <div class="project-visual visual-three" role="img" aria-label="Abstract cinematic desert scene, placeholder artwork"><span class="project-index">FILM — 003</span><span class="project-stamp">Replace with project still</span><span class="project-play" aria-hidden="true">▶</span></div>
+            <div class="project-info"><div><h3>Your project title</h3><p>Show a different strength: a personal experiment, a collaboration, or a favorite frame.</p></div><span class="project-type">Experiment · 2025</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="wrap process">
+        <div class="process-copy"><div class="eyebrow">02 / How I work</div><h2 class="section-title">A feeling first.<br>A frame second.</h2><p>AI is part of the toolkit, not the idea. Every project starts with a point of view, then gets shaped through curious iteration and careful editing.</p></div>
+        <div class="steps">
+          <article class="step"><span class="step-number">01</span><div><h3>Find the feeling</h3><p>Get clear on the audience, the story, and the emotion that should stay after the last frame.</p></div></article>
+          <article class="step"><span class="step-number">02</span><div><h3>Build the visual world</h3><p>Explore references, develop a visual language, and generate only what serves the story.</p></div></article>
+          <article class="step"><span class="step-number">03</span><div><h3>Make it move</h3><p>Shape the strongest moments with intentional motion, sound, pacing, and an editor's eye.</p></div></article>
+          <article class="step"><span class="step-number">04</span><div><h3>Polish the details</h3><p>Refine, review, and deliver a finished piece that feels cohesive from first frame to final mix.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about">
+        <div><div class="eyebrow">03 / The person behind the pixels</div><h2 class="section-title">Curiosity is<br>my favorite tool.</h2></div>
+        <div><p class="about-copy">I'm an <em>AI video creator</em> drawn to unexpected worlds, tactile imagery, and stories with a pulse. I'm looking for a team where experimentation and craft can live in the same frame.</p><div class="skills" aria-label="Creative skills"><span class="skill">GENERATIVE VIDEO</span><span class="skill">VISUAL DEVELOPMENT</span><span class="skill">STORYTELLING</span><span class="skill">EDITING</span><span class="skill">MOTION &amp; SOUND</span><span class="skill">CREATIVE COLLABORATION</span></div></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="eyebrow">Have a role, a story, or a wild idea?</div>
+        <h2>Let's make something that stays with people.</h2>
+        <a class="button" href="mailto:your.email@example.com">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><span>© 2026 · AI VIDEO CREATOR</span><a href="https://github.com/virajnarasinghe-beep" target="_blank" rel="noreferrer">GitHub profile ↗</a><a href="#home">Back to top ↑</a></div></footer>
+</body>
+</html>
